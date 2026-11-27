@@ -1,25 +1,17 @@
-
-/* General */
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
-
 body {
   background: #050505;
   color: #fff;
   font-family: "Cairo", sans-serif;
 }
-
 .website {
   min-height: 100vh;
   background: #050505;
 }
-
-/* Intro Screen */
-
 .intro {
   min-height: 100vh;
   display: flex;
@@ -27,7 +19,6 @@ body {
   position: relative;
   background: #050505;
 }
-
 .intro-left,
 .intro-right {
   width: 50%;
@@ -37,52 +28,42 @@ body {
   justify-content: center;
   padding: 35px;
   background: #080808;
-
   transition: transform 1.8s ease-in-out,
               opacity 1.5s ease-in-out;
 }
-
 .intro-left {
   border-right: 1px solid #806b48;
 }
-
 .intro-content {
   max-width: 550px;
   text-align: center;
 }
-
 .intro h1,
 .intro h2,
 .intro h3 {
   color: #d5b77d;
   margin-bottom: 25px;
 }
-
 .intro h1 {
   font-size: 50px;
 }
-
 .intro h2 {
   font-size: 40px;
 }
-
 .intro h3 {
   font-size: 30px;
   margin-top: 25px;
 }
-
 .intro p {
   color: #fff;
   line-height: 2.3;
   font-size: 22px;
   margin-bottom: 20px;
 }
-
 .click-text {
   color: #bda16e !important;
   margin-top: 35px;
 }
-
 .intro button {
   background: transparent;
   border: 1px solid #c5a46d;
@@ -93,30 +74,55 @@ body {
   font-size: 18px;
   transition: 0.3s;
 }
-
 .intro button:hover {
   background: #c5a46d;
   color: #050505;
 }
-
-/* Opening Animation */
-
 .intro:has(.intro-left) {
   animation: showIntro 1s ease;
 }
-
 .intro.opened .intro-left {
   transform: translateX(-100%);
   opacity: 0;
 }
-
 .intro.opened .intro-right {
   transform: translateX(100%);
   opacity: 0;
 }
-
-/* Content */
-
+.moving-name {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+  color: #c5a46d;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  animation: moveName 20s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes moveName {
+  0% {
+    top: 20px;
+    left: 20px;
+  }
+  25% {
+    top: 20px;
+    left: calc(100% - 150px);
+  }
+  50% {
+    top: calc(100vh - 40px);
+    left: calc(100% - 150px);
+  }
+  75% {
+    top: calc(100vh - 40px);
+    left: 20px;
+  }
+  100% {
+    top: 20px;
+    left: 20px;
+  }
+}
 .content {
   min-height: 100vh;
   padding: 60px 20px;
@@ -124,7 +130,6 @@ body {
   margin: auto;
   animation: showContent 1.5s ease;
 }
-
 .header,
 .quran-section,
 .audio-section,
@@ -132,26 +137,20 @@ footer {
   text-align: center;
   margin-bottom: 55px;
 }
-
 .header h1,
 section h2 {
   color: #d5b77d;
   margin: 15px 0;
   font-size: 30px;
 }
-
 .header p,
 .header span,
 footer span {
   color: #fff;
 }
-
-/* Quran Ayat */
-
 .quran-section {
   text-align: center;
 }
-
 .ayah {
   background: #1010106c;
   border: 1px solid #30291e;
@@ -161,13 +160,11 @@ footer span {
   transition: all 0.4s ease;
   cursor: default;
 }
-
 .ayah:hover {
   border-color: #c5a46d;
   transform: translateY(-6px);
   box-shadow: 0 8px 25px rgba(197, 164, 109, 0.12);
 }
-
 .ayah p {
   color: #fff;
   font-size: 22px;
@@ -175,11 +172,9 @@ footer span {
   margin: 15px 0;
   transition: color 0.4s ease;
 }
-
 .ayah:hover p {
   color: #fff;
 }
-
 .ayah span {
   display: inline-block;
   color: #c5a46d;
@@ -187,25 +182,19 @@ footer span {
   margin-top: 15px;
   transition: color 0.4s ease;
 }
-
 .ayah:hover span {
   color: #e5c58b;
 }
-
-/* Hadith Section */
-
 .hadith-section {
   width: 100%;
   margin: 60px auto;
   text-align: center;
 }
-
 .hadith-section h2 {
   color: #d5b77d;
   font-size: 32px;
   margin-bottom: 30px;
 }
-
 .hadith-card {
   width: 100%;
   background: #1010106c;
@@ -216,13 +205,11 @@ footer span {
   display: block;
   transition: all 0.4s ease;
 }
-
 .hadith-card:hover {
   border-color: #c5a46d;
   transform: translateY(-6px);
   box-shadow: 0 8px 25px rgba(197, 164, 109, 0.12);
 }
-
 .hadith-card p {
   color: #fff;
   font-size: 22px;
@@ -231,13 +218,9 @@ footer span {
   margin: 0;
   transition: color 0.4s ease;
 }
-
 .hadith-card:hover p {
   color: #fff;
 }
-
-/* Audio Section */
-
 .audio-section {
   background: #1010106c;
   border: 1px solid #30291e;
@@ -246,14 +229,12 @@ footer span {
   text-align: center;
   font-size: 20px;
 }
-
 .audio-controls {
   display: flex;
   justify-content: center;
   gap: 15px;
   margin-top: 25px;
 }
-
 .audio-controls button {
   background: transparent;
   border: 1px solid #c5a46d;
@@ -264,113 +245,83 @@ footer span {
   transition: 0.3s;
   font-size: 18px;
 }
-
 .audio-controls button:hover {
   background: #c5a46d;
   color: #000;
 }
-
 .audio-error {
   color: #e88b8b;
   margin-top: 15px;
 }
-
-/* Footer */
-
 footer {
   text-align: center;
 }
-
 footer p {
   color: #d5b77d;
   font-size: 35px;
   margin-bottom: 10px;
 }
-
-/* Animations */
-
 @keyframes showIntro {
   from {
     opacity: 0;
   }
-
   to {
     opacity: 1;
   }
 }
-
 @keyframes showContent {
   from {
     opacity: 0;
     transform: translateY(20px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
-
-/* Mobile Responsive */
-
 @media (max-width: 768px) {
-
   .intro {
     flex-direction: column;
   }
-
   .intro-left,
   .intro-right {
     width: 100%;
     min-height: 50vh;
     padding: 25px 15px;
   }
-
   .intro-left {
     border-right: none;
     border-bottom: 1px solid #806b48;
   }
-
   .intro h1 {
     font-size: 25px;
   }
-
   .intro p {
     font-size: 15px;
   }
-
   .content {
     padding: 35px 15px;
   }
-
   .ayah {
     padding: 20px 15px;
   }
-
   .ayah p {
     font-size: 16px;
   }
-
   .hadith-section h2 {
     font-size: 23px;
   }
-
   .hadith-card {
     padding: 20px 15px;
   }
-
   .hadith-card p {
     font-size: 16px;
     line-height: 2;
   }
-
   .audio-controls {
     flex-wrap: wrap;
   }
 }
-
-/* Reduced Motion */
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
